@@ -14,7 +14,8 @@ if(!empty($_REQUEST['valmis_id'])){
 }
 $kask=$connect->prepare(
     "SELECT id, algus, ots, aeg,  
- autonr, juht, valmis FROM autoveod;");
+ autonr, juht, valmis FROM autoveod
+  ORDER BY valmis, aeg;");
 $kask->bind_result($id, $algus, $ots, $aeg, $autonr, $juht, $valmis);
 $kask->execute();
 ?>
